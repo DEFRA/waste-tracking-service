@@ -1,37 +1,22 @@
 # Receipt of Waste - API Authentication Guide
 
-To start using the Receipt API, you need your Client ID and Secret which you should have received via email. You will need this to apply to the OAuth service for an access token. 
+To use the Receipt API, you must first obtain an OAuth access token.
+
+You should receive the following credentials from the Digital Waste Tracking service team:
+
+<ul>
+<li> Client ID</li>
+<li> Client Secret</li>
+</ul>
+These credentials are used to request an access token from the OAuth service.
+
+## Authentication process
 
 This process involves two steps: 
 <ol>
-<li>Submit the client id and secret to the OAuth service to be granted an access token.
+<li> Use your Client ID and Client Secret to request an access token.</li>
+<li> Include the access token in API requests using the Bearer authentication scheme.</li>
 
-```python
-import requests  #use requests library
-import base64 
-def get_cognito_token(client_id, client_secret, token_url): # your clientID, Client Secret and OAuth URL
-    client_credentials = f"{client_id}:{client_secret}"
-    encoded_credentials = base64.b64encode(client_credentials.encode()).decode() 
-    headers = { "Authorization": f"Basic {encoded_credentials}", "Content-Type": "application/x-www-form-urlencoded" }
-    payload = { "grant_type": "client_credentials", "client_id": client_id, "client_secret": client_secret, }
-    response = requests.post(f"{token_url}/oauth2/token", headers=headers, data=payload) 
-    response.raise_for_status() 
-    token_response = response.json() 
-    return token_response["access_token"]
-```
-</li>
-<li>Submit the access/bearer token to use the API. 
-
-```python
-import requests 
-def make_api_request(access_token, api_url): # your access token and the api url here
-    headers = { "Authorization": f"Bearer {access_token}" } 
-    response = requests.get(api_url, headers=headers)
-    response.raise_for_status() 
-    return response.json() 
-```
-</li>
-</ol>
 Sequence Diagram for Authentication Flow
 
 <html lang="en">
@@ -62,6 +47,90 @@ Sequence Diagram for Authentication Flow
 </body>
 </html>
 
+## Step 1: Request an access token
+
+Send a POST request to the OAuth service.
+
+```python
+import requests  #use requests library
+import base64 
+def get_cognito_token(client_id, client_secret, token_url): # your clientID, Client Secret and OAuth URL
+    client_credentials = f"{client_id}:{client_secret}"
+    encoded_credentials = base64.b64encode(client_credentials.encode()).decode() 
+    headers = { "Authorization": f"Basic {encoded_credentials}", "Content-Type": "application/x-www-form-urlencoded" }
+    payload = { "grant_type": "client_credentials", "client_id": client_id, "client_secret": client_secret, }
+    response = requests.post(f"{token_url}/oauth2/token", headers=headers, data=payload) 
+    response.raise_for_status() 
+    token_response = response.json() 
+    return token_response["access_token"]
+```
+</li>
+
+### cURL example
+
+```code
+curl --request POST \
+  --url "https://YOUR-OAUTH-URL/oauth2/token" \
+  --user "$CLIENTID:$CLIENTSECRET" \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data "grant_type=client_credentials"
+```
+
+### Successful response
+
+```json
+{
+  "access_token": "eyJraWQiOiJ...",
+  "expires_in": 3600,
+  "token_type": "Bearer"
+}
+```
+
+The `expires_in` value indicates how long the access token remains valid, in seconds. In the example above, the access token remains valid for 3,600 seconds (60 minutes). Applications should continue using the same access token until it expires.
+
+## Reuse your access token
+
+Request an access token once, then reuse it for every API request until it’s about to expire. Do not request a new token for each API request. A successful response includes `expires_in`, which tells you how many seconds the token is valid for. 
+
+```code
+Client ID + Client Secret
+            ↓
+     Access Token
+            ↓
+     API Request 1
+            ↓
+     API Request 2
+            ↓
+     API Request 3
+            ↓
+      Token Expires
+            ↓
+    Request New Token
+```
+
+Get a new token when:
+<ul>
+<li> The token is close to expiring</li>
+<li> An API request returns a 401 Unauthorized response</li>
+</ul>
+
+Reusing your token means fewer requests, because you’re not sending an extra request to the token service each time. It also stops your software being throttled, because the token service may limit how many token requests it accepts.
+
+
+## Step 2: Call the Receipt API
+
+Include the access token in the Authorization header.
+
+```python
+import requests 
+def make_api_request(access_token, api_url): # your access token and the api url here
+    headers = { "Authorization": f"Bearer {access_token}" } 
+    response = requests.get(api_url, headers=headers)
+    response.raise_for_status() 
+    return response.json() 
+```
+
+
 ## What is the OAuth login URL for my API?
 
 ```code
@@ -71,7 +140,7 @@ Test: https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com
 ```
 
 ## Testing your credentials
-You can test your credentials using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.
+You can verify your credentials are valid using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.
 
 Two cURL and Python example scripts are provided, one each for the production and test environments.
 
@@ -81,7 +150,11 @@ In the Python scripts under `Test credentials`, replace "YOUR_CLIENT_ID" with yo
 ### Production Environment
 
 ```curl
-curl --request POST --url https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token --user "$CLIENTID:$CLIENTSECRET" --header "Content-Type: application/x-www-form-urlencoded" --data "grant_type=client_credentials"
+curl --request POST 
+--url https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token 
+--user "$CLIENTID:$CLIENTSECRET" 
+--header "Content-Type: application/x-www-form-urlencoded" 
+--data "grant_type=client_credentials"
 
 ```
 <b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’
@@ -89,7 +162,11 @@ curl --request POST --url https://waste-movement-external-api-75ee2.auth.eu-west
 ### Test Environment
 
 ```curl
-curl --request POST --url https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com/oauth2/token --user "$CLIENTID:$CLIENTSECRET" --header "Content-Type: application/x-www-form-urlencoded" --data "grant_type=client_credentials"
+curl --request POST 
+--url https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com/oauth2/token 
+--user "$CLIENTID:$CLIENTSECRET" 
+--header "Content-Type: application/x-www-form-urlencoded" 
+--data "grant_type=client_credentials"
 
 ```
 <b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’
@@ -102,7 +179,7 @@ curl --request POST --url https://waste-movement-external-api-8ec5c.auth.eu-west
 import requests
 
 def get_access_token(client_id, client_secret):
-    response = requests.post("https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com",
+    response = requests.post("https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token",
         auth=(client_id, client_secret),
         data={
             "grant_type": "client_credentials"
