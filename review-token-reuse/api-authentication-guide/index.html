@@ -934,8 +934,7 @@
 <ol>
 <li> Use your Client ID and Client Secret to request an access token.</li>
 <li> Include the access token in API requests using the Bearer authentication scheme.</li>
-<p></p>
-Sequence Diagram for Authentication Flow
+</ol>
 
 <html lang="en">
 <head>
@@ -965,10 +964,8 @@ Sequence Diagram for Authentication Flow
 </body>
 </html>
 
-## Step 1: Request an access token
-
-Send a POST request to the OAuth service.
-
+<h2 id="step-1-request-an-access-token">Step 1: Request an access token<br></h2>
+<p>Send a POST request to the OAuth service.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>  <span class="c1">#use requests library</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">base64</span> 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_cognito_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">,</span> <span class="n">token_url</span><span class="p">):</span> <span class="c1"># your clientID, Client Secret and OAuth URL</span>
@@ -981,32 +978,23 @@ Send a POST request to the OAuth service.
     <span class="n">token_response</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
     <span class="k">return</span> <span class="n">token_response</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">]</span>
 </code></pre></div>
-</li>
-
-### cURL example
-
+<h3 id="curl-example">cURL example</h3>
 <div class="highlight"><pre><span></span><code>curl --request POST \
   --url "https://YOUR-OAUTH-URL/oauth2/token" \
   --user "$CLIENTID:$CLIENTSECRET" \
   --header "Content-Type: application/x-www-form-urlencoded" \
   --data "grant_type=client_credentials"
 </code></pre></div>
-
-### Successful response
-
+<h3 id="successful-response">Successful response</h3>
 <div class="highlight"><pre><span></span><code><span class="p">{</span>
 <span class="w">  </span><span class="nt">"access_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJraWQiOiJ..."</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"expires_in"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span>
 <span class="w">  </span><span class="nt">"token_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer"</span>
 <span class="p">}</span>
 </code></pre></div>
-
-The `expires_in` value indicates how long the access token remains valid, in seconds. In the example above, the access token remains valid for 3,600 seconds (60 minutes). Applications should continue using the same access token until it expires.
-
-## Reuse your access token
-
-Request an access token once, then reuse it for every API request until it’s about to expire. Do not request a new token for each API request. A successful response includes `expires_in`, which tells you how many seconds the token is valid for. 
-
+<p>The <code>expires_in</code> value indicates how long the access token remains valid, in seconds. In the example above, the access token remains valid for 3,600 seconds (60 minutes). Applications should continue using the same access token until it expires.</p>
+<h2 id="reuse-your-access-token">Reuse your access token</h2>
+<p>Request an access token once, then reuse it for every API request until it’s about to expire. Do not request a new token for each API request. A successful response includes <code>expires_in</code>, which tells you how many seconds the token is valid for. </p>
 <div class="highlight"><pre><span></span><code>Client ID + Client Secret
             ↓
      Access Token
@@ -1021,20 +1009,15 @@ Request an access token once, then reuse it for every API request until it’s a
             ↓
     Request New Token
 </code></pre></div>
-
-Get a new token when:
+<p>Get a new token when:</p>
 <ul>
 <li> The token is close to expiring</li>
 <li> An API request returns a 401 Unauthorized response</li>
 </ul>
 
-Reusing your token means fewer requests, because you’re not sending an extra request to the token service each time. It also stops your software being throttled, because the token service may limit how many token requests it accepts.
-
-
-## Step 2: Call the Receipt API
-
-Include the access token in the Authorization header.
-
+<p>Reusing your token means fewer requests, because you’re not sending an extra request to the token service each time. It also stops your software being throttled, because the token service may limit how many token requests it accepts.</p>
+<h2 id="step-2-call-the-receipt-api">Step 2: Call the Receipt API</h2>
+<p>Include the access token in the Authorization header.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span> 
 <span class="k">def</span><span class="w"> </span><span class="nf">make_api_request</span><span class="p">(</span><span class="n">access_token</span><span class="p">,</span> <span class="n">api_url</span><span class="p">):</span> <span class="c1"># your access token and the api url here</span>
     <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">access_token</span><span class="si">}</span><span class="s2">"</span> <span class="p">}</span> 
@@ -1042,47 +1025,34 @@ Include the access token in the Authorization header.
     <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span> 
     <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
 </code></pre></div>
-
-
-## What is the OAuth login URL for my API?
-
+<h2 id="what-is-the-oauth-login-url-for-my-api">What is the OAuth login URL for my API?</h2>
 <div class="highlight"><pre><span></span><code>Production: https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com
 
 Test: https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com 
 </code></pre></div>
-
-## Testing your credentials
-You can verify your credentials are valid using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.
-
-Two cURL and Python example scripts are provided, one each for the production and test environments.
-
-In the cURL scripts replace `$CLIENTID` with your client ID and replace `$CLIENTSECRET` with your client secret.
-In the Python scripts under `Test credentials`, replace "YOUR_CLIENT_ID" with your client ID and replace "YOUR_CLIENT_SECRET" with your client secret.
-
-### Production Environment
-
-<div class="highlight"><pre><span></span><code>curl --request POST 
+<h2 id="testing-your-credentials">Testing your credentials</h2>
+<p>You can verify your credentials are valid using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.</p>
+<p>Two cURL and Python example scripts are provided, one each for the production and test environments.</p>
+<p>In the cURL scripts replace <code>$CLIENTID</code> with your client ID and replace <code>$CLIENTSECRET</code> with your client secret.
+In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_ID" with your client ID and replace "YOUR_CLIENT_SECRET" with your client secret.</p>
+<h3 id="production-environment">Production Environment</h3>
+<p><div class="highlight"><pre><span></span><code>curl --request POST 
 --url https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token 
 --user "$CLIENTID:$CLIENTSECRET" 
 --header "Content-Type: application/x-www-form-urlencoded" 
 --data "grant_type=client_credentials"
 </code></pre></div>
-<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’
-
-### Test Environment
-
-<div class="highlight"><pre><span></span><code>curl --request POST 
+<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’</p>
+<h3 id="test-environment">Test Environment</h3>
+<p><div class="highlight"><pre><span></span><code>curl --request POST 
 --url https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com/oauth2/token 
 --user "$CLIENTID:$CLIENTSECRET" 
 --header "Content-Type: application/x-www-form-urlencoded" 
 --data "grant_type=client_credentials"
 </code></pre></div>
-<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’
-
-### Python Examples
-
-**Production Environment**
-
+<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’</p>
+<h3 id="python-examples">Python Examples</h3>
+<p><strong>Production Environment</strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_access_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">):</span>
@@ -1115,10 +1085,8 @@ In the Python scripts under `Test credentials`, replace "YOUR_CLIENT_ID" with yo
 <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-
-**Test Environment**
-
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<p><strong>Test Environment</strong></p>
+<p><div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_access_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">):</span>
     <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com/oauth2/token"</span><span class="p">,</span>
@@ -1150,7 +1118,7 @@ In the Python scripts under `Test credentials`, replace "YOUR_CLIENT_ID" with yo
 <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<br>Page last updated on October 21st 2026.
+<br>Page last updated on October 21st 2026.</p>
 
 
 
