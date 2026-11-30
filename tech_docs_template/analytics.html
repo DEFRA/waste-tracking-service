@@ -7,16 +7,6 @@
    __md_get() is available, and only after the visitor accepted analytics
    cookies via the custom cookie banner (partials/cookie-banner.html). #}
 
-{% block site_meta %}
-  {{ super() }}
-{% endblock %}
-
-{% block header %}
-  {# No GTM <noscript> fallback here: a noscript pixel cannot be gated on
-     consent, so tracking must not run for visitors who have not accepted. #}
-  {{ super() }}
-{% endblock %}
-
 {% block scripts %}
   {{ super() }}
   {% if config.extra.gtm_container %}
