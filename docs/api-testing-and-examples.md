@@ -19,7 +19,6 @@ We provide a comprehensive Bruno collection that includes:
 - **Comprehensive Documentation** - Step-by-step setup and usage instructions
 - **Production Approval Tests** - Test submissions for each [relevant PAT scenario](api-production-approval-tests.md) for [self-certification](api-production-approval-tests-self-verification.md)
 
-
 ## Getting Started with Bruno
 
 1. **Install Bruno**: Download the free open source software from [their site](https://www.usebruno.com/) or from [Github](https://github.com/usebruno/bruno/releases)
@@ -35,8 +34,10 @@ We provide a comprehensive Bruno collection that includes:
 - **Share with team**: Export and share test results with your development team
 - **OAuth2 Integration**: Automatic token management and refresh<br><br>
 
-**Note** "Bruno Collection Available"
+**Note1** "Bruno Collection Available"
     The Bruno collection is available in the repository at [docs/bruno/digitalWasteTrackingExternalAPI](https://github.com/DEFRA/waste-tracking-service/tree/main/docs/bruno/digitalWasteTrackingExternalAPI).
+
+**Note2** Bruno gets a token and reuses it until it expires, which is how your software should handle tokens. Read more in the [Authentication Guide](api-authentication-guide.md).
 
 ## Changelog
 
