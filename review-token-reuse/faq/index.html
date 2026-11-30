@@ -967,19 +967,9 @@
 <td>The software system is authenticated using OAuth 2.0. Each software system gets a client ID and secret and follows the standard OAuth2 process to receive a bearer token. This token is then passed in the header of any API calls. For more information refer to the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
 </tr>
 <tr>
-<td></td>
-<td></td>
-<td></td>
-</tr>
-<tr>
 <td><strong>On Premises Systems and auth tokens</strong></td>
 <td>Our software is predominantly on premises, do we need a separate auth token for each site?</td>
 <td>If your on-prem software has no connectivity to any centralised APIs managed by your company then yes, each deployment would need its own credentials. It is however possible to create a centralised web hosted token service which could be used to manage your credentials and use them to generate tokens as and when required. You could then either pass the tokens back to each on prem deployment and call our APIs or proxy all calls through your servers and do the authentication as part of the proxy. Read more in the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
-</tr>
-<tr>
-<td></td>
-<td></td>
-<td></td>
 </tr>
 <tr>
 <td><strong>Timing for submission</strong></td>
