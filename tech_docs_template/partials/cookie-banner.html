@@ -59,6 +59,9 @@
        kept running for the rest of the session. */
     function setConsent(accepted) {
       __md_set('__consent', accepted ? { analytics: true } : {});
+      /* Remove analytics cookies (e.g. _ga from GTM) straight away, so the
+         visitor is not tracked further while the page reloads. The scrub is
+         defined in main.html. */
       if (!accepted && window.__md_scrub_analytics_cookies)
         window.__md_scrub_analytics_cookies();
       banner.hidden = true;
