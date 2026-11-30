@@ -16,7 +16,7 @@ This process involves two steps:
 <ol>
 <li> Use your Client ID and Client Secret to request an access token.</li>
 <li> Include the access token in API requests using the Bearer authentication scheme.</li>
-
+<p></p>
 Sequence Diagram for Authentication Flow
 
 <html lang="en">
