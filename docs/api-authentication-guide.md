@@ -16,8 +16,7 @@ This process involves two steps:
 <ol>
 <li> Use your Client ID and Client Secret to request an access token.</li>
 <li> Include the access token in API requests using the Bearer authentication scheme.</li>
-<p></p>
-Sequence Diagram for Authentication Flow
+</ol>
 
 <html lang="en">
 <head>
@@ -47,7 +46,7 @@ Sequence Diagram for Authentication Flow
 </body>
 </html>
 
-## Step 1: Request an access token
+## Step 1: Request an access token<br>
 
 Send a POST request to the OAuth service.
 
@@ -64,7 +63,6 @@ def get_cognito_token(client_id, client_secret, token_url): # your clientID, Cli
     token_response = response.json() 
     return token_response["access_token"]
 ```
-</li>
 
 ### cURL example
 
