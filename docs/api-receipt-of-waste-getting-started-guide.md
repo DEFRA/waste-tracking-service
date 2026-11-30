@@ -36,13 +36,18 @@ These are the necessary steps:
    ```code
    https://waste-tracking.integration.api.defra.gov.uk/
    ```
+
 3. Using the credentials for the test environment (the client ID and Client Secret) request an OAuth bearer token. See [Authentication](#authentication).
+
 
 4. To begin testing, you also need a Dummy API Code. See [API Codes for Testing and Production](api-codes-for-testing-and-production.md#dummy-test-codes).
 
-5. Begin sending requests and develop your integration with the API. Follow these links for guidance and information on [Production Approval Tests (PAT](api-production-approval-tests.md) and [self certification](api-production-approval-tests-self-verification.md).  Useful `Bruno` test scripts can [be found here](api-testing-and-examples.md). 
+5. Begin sending requests and developing the integration with the API. At the same time you will be demonstrating that you have [implemented the specification in its entirety](api-production-approval-tests.md). Ensure that all scenarios have been implemented. Some useful test scripts can [be found here](api-testing-and-examples.md).
 
-6. Following your acknowledgement of self certification of the test submissions, you will receive a client ID and secret for the production environment. 
+
+      When you’ve completed developing and testing your integration, please email the corresponding Waste Tracking IDs used for each of these scenarios, along with your Client ID (do not include your secret), to: WasteTracking_Developers@defra.gov.uk. You can use the same Waste Tracking ID for multiple scenarios. You won't have a Waste Tracking ID for the error scenarios, so in this case, just advise the time tested. See the support email links listed [below](#getting-help-by-email).
+
+6. Following approval of the test submission and acknowledgement of the [Terms of Service](api-terms-of-service.md), you will receive a client ID and secret for the production environment. 
 
 You can now begin sending waste movements to the Waste Tracking Service.
 
@@ -111,7 +116,7 @@ curl --request POST \
   "reasonForNoConsignmentCode": "NO_DOC_WITH_WASTE"
 ```
 
-The Request Body is the essential part of an API <b>POST</b> or <b>PUT</b> request, it contains important data fields that a waste receiver needs to report about a waste movement. 
+The Request Body is the essential part of an API <b>POST</b> or <b>PUT</b> request, it contains important data fields that a waste receiver needs to report about a waste movement.
 
 An example of a complete cURL Receive Waste API Request Body used by the POST and PUT methods is as follows:
 
@@ -245,6 +250,8 @@ A detailed description of the error responses for this API can be found in the [
  
 This means that if a user bursts over 200 hits per second for a short time - this is acceptable. If they stay above the limit for a significant time they will start receiving 
 **Rate Limit Exceeded** 429 status codes. User's software should handle the response using best development practices like exponential back-offs and retries.
+
+The token service has its own, separate limits. Read more in the [Authentication Guide](api-authentication-guide.md)
 
 ## Related API Documentation
 [Receipt of Waste - API v1.0 Reference Guide](../apiSpecifications/)
