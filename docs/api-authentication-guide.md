@@ -189,7 +189,7 @@ def get_access_token(client_id, client_secret):
     return response.json()["access_token"]
 
 
-# Test credentials
+# Production credentials
 client_id = "YOUR_CLIENT_ID"
 client_secret = "YOUR_CLIENT_SECRET"
 
