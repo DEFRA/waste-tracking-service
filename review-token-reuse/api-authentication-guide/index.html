@@ -923,11 +923,12 @@
 
 <h1 id="receipt-of-waste-api-authentication-guide">Receipt of Waste - API Authentication Guide</h1>
 <p>To use the Receipt API, you must first obtain an OAuth access token.</p>
-<p>You should receive the following credentials from the Digital Waste Tracking service team:</p>
+<p>After completing the <a href="../api-register-as-a-software-provider/">reqistration process</a>, you will receive the following credentials from the Digital Waste Tracking service team:</p>
 <ul>
 <li> Client ID</li>
 <li> Client Secret</li>
 </ul>
+
 <p>These credentials are used to request an access token from the OAuth service.</p>
 <h2 id="authentication-process">Authentication process</h2>
 <p>This process involves two steps: </p>
@@ -1068,7 +1069,7 @@ In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_
     <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"access_token"</span><span class="p">]</span>
 
 
-<span class="c1"># Production credentials</span>
+<span class="c1"># Prod credentials</span>
 <span class="n">client_id</span> <span class="o">=</span> <span class="s2">"YOUR_CLIENT_ID"</span>
 <span class="n">client_secret</span> <span class="o">=</span> <span class="s2">"YOUR_CLIENT_SECRET"</span>
 
