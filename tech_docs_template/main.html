@@ -1,12 +1,69 @@
-{% extends "base.html" %} 
+{% extends "base.html" %}
 
-{# append our extra stylesheets#} 
+{# append our extra stylesheets#}
 
 {# keep default content #}
 {% block content %}{{ super() }}{% endblock %}
 
-{# add our patch after all scripts so the DOM is ready #}
 {% block scripts %}
+  <script>
+    (function () {
+      function eraseCookie(name) {
+        var EXPIRED = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        var labels = location.hostname.split('.');
+        var domains = [null, location.hostname];
+        for (var i = 1; i < labels.length - 1; i++)
+          domains.push(labels.slice(i).join('.'));
+        ['/', ''].forEach(function (path) {
+          domains.forEach(function (domain) {
+            var attrs = '; path=' + path + '; ' + EXPIRED;
+            document.cookie = name + '=;' + attrs +
+              (domain ? '; domain=' + domain : '');
+            if (domain)
+              document.cookie = name + '=;' + attrs +
+                '; domain=.' + domain;
+          });
+        });
+      }
+
+      window.__md_scrub_analytics_cookies = function () {
+        document.cookie.split(';').forEach(function (pair) {
+          var name = pair.split('=')[0].trim();
+          /* GA4: _ga, _ga_<measurement id>. GTM/Google Ads: _gaexp, _gcl*.
+             Legacy Universal Analytics: _gid, _gat(_gtag)? */
+          if (/^(_ga|_gid|_gat|_gcl|_gaexp|_opt_)/.test(name))
+            eraseCookie(name);
+        });
+      };
+
+      function scrubIfNotConsented() {
+        var consent;
+        try { consent = __md_get('__consent'); } catch (e) {}
+        if (!(consent && consent.analytics))
+          window.__md_scrub_analytics_cookies();
+      }
+
+      scrubIfNotConsented();
+
+      /* A tracker already running when consent was withdrawn can write
+         cookies after this script; GTM also reloads the page during load,
+         which skips the banner's scrub-on-reject. Scrub again on those
+         events (the consent value is re-read each time).
+
+         visibilitychange rather than focus/pagehide: this script keeps
+         running in a page restored from the back/forward cache. */
+      window.addEventListener('DOMContentLoaded', scrubIfNotConsented);
+      window.addEventListener('load', function () {
+        setTimeout(scrubIfNotConsented, 1000);
+      });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) scrubIfNotConsented();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') scrubIfNotConsented();
+      });
+    })();
+  </script>
   {{ super() }}
   <script>
     (function () {
@@ -198,7 +255,15 @@
 {% block styles %}
   {{ super() }}
 <link rel="stylesheet" href="{{ 'assets/stylesheets/extra.css' | url }}" />
-{% endblock %} 
+{% endblock %}
+
+{# Cookie banner: shown at the top of the page when the visitor has not
+   yet accepted or rejected cookies, or after pressing 'Change your
+   cookie settings' in the footer. Includes itself above the header. #}
+{% block header %}
+  {% include "partials/cookie-banner.html" %}
+  {{ super() }}
+{% endblock %}
 {% block footer %}
   <footer class="md-footer">
     <div class="md-footer-meta__inner md-grid">
@@ -227,6 +292,13 @@
       >
       , except where otherwise stated <br><br><br>
       <a href="{{ 'api-accessibility-statement/' | url }}" target="_blank" rel="noopener">Accessibility Statement</a>
+      <br/><br/>
+      <button
+        type="button"
+        class="cookie-button"
+        id="cookie-settings-button">
+        Change your cookie settings
+      </button>
     </div>
 
     <div class="md-copyright">
