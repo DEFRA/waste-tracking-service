@@ -148,7 +148,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#receipt-of-waste-api-frequently-asked-questions-faqs" class="md-skip">
+        <a href="#api-testing-and-examples" class="md-skip">
           Skip to content
         </a>
       
@@ -921,106 +921,41 @@
   
 
 
-<h1 id="receipt-of-waste-api-frequently-asked-questions-faqs">Receipt of Waste API - Frequently asked questions (FAQs)</h1>
-<table>
-<thead>
-<tr>
-<th>Topic</th>
-<th>Question</th>
-<th>Answer</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>When to update data with PUT?</strong></td>
-<td>Do we have to update the receipt or is the initial receipt the only one required? Should mistakes or changes later identified be updated? For example, after first processing “general waste” on the initial receipt, but then later grading the process to two materials i.e. general waste and wood, each with a weight value.</td>
-<td>All mistakes must be updated. Also, any subsequent details later identified must be applied. There are a few other scenarios where changes might later be found, such as the disposal or recovery codes which may not be known at the point of receiving the waste. However, this should later be identified and the policy expectation is that this must be submitted within two working days of receiving the waste.</td>
-</tr>
-<tr>
-<td><strong>Registration for Digital Waste Tracking</strong></td>
-<td>Which entity is responsible for registering with the Digital Waste Tracking System and obtaining an API code?</td>
-<td>The responsibility for registration and fee payment rests with the "Operator." The Operator is the person or entity (such as a sole trader, company, partnership, or LLP) authorised under a permit to have control over a waste operation. Under the regulations, it will be this specific permit-holding entity that is responsible for submitting the required information into the system and paying the associated fee.<br><br>Key Points for Registration and API Integration:<br><ul><li>Determining the Responsible Party: The entity with legal control over the permitted operation must be registered. In large corporate groups, each individual company that controls a permitted operation must register and pay the fee individually, i.e registration cannot be centralised at a "Group" level if the permits are held by subsidiaries.</li><li>Third-Party Contractors: If an operator contracts a third party to manage the permitted facility, they may agree on who will handle data entry. However, the Operator authorised under the permit remains legally responsible for ensuring the data is submitted and the fee is paid.</li><li>Developer Credentials: While each individual operator must maintain their own registration and pay their own fees, a software developer only requires a single ClientID and Client Secret to send data for all the different operators they support.</li><li>API Code Sharing: The API code obtained by the Operator after registration must be shared with their software developer. The developer uses this code to indicate to the Digital Waste Tracking (DWT) system which specific operator the waste is being reported for.</li><li><strong>Exemptions:</strong> Registration and fees are not required for the following:<ul><li>A "digitally excluded person" (as defined by the Environmental Protection Act 1990).</li><li>A waste disposal authority receiving household waste from a domestic property.</li></td>
-</tr>
-<tr>
-<td><strong>Impact on RoPA (GDPR)</strong></td>
-<td>An email address is a form of personal information. Do I assume this falls under our RoPA obligation for documenting also?</td>
-<td>Yes, under GDPR legislation, you would need to update your Record of Processing Activities (RoPA) to note that email addresses will be stored within the Defra DWT service.</td>
-</tr>
-<tr>
-<td><strong>Carriers based overseas</strong></td>
-<td>How do we record carriers that are registered overseas i.e. not in UK or Ireland? It could refer to a third party courier which is a foreign company that's been contracted to remove the material. That does happen quite frequently.</td>
-<td>A waste carrier registration number is a legal requirement for businesses that transport, buy, sell or dispose of waste. Regardless of whether the company is based overseas. Therefore this is always required. If the waste carrier does not have a UK or Ireland address, then this can be left out as the Address and Post Code fields are optional.</td>
-</tr>
-<tr>
-<td><strong>Receiving waste from overseas</strong></td>
-<td>Do we need to record waste movements that came from overseas?</td>
-<td>No, only waste sent and received in the UK is in scope for the Receipt of Waste government service.</td>
-</tr>
-<tr>
-<td><strong>Sending waste overseas</strong></td>
-<td>Do we need to record waste movements when the waste is sent overseas?</td>
-<td>No, only waste sent and received in the UK is in scope for the Receipt of Waste government service.</td>
-</tr>
-<tr>
-<td><strong>Identity management (OAuth)</strong></td>
-<td>How are identities being managed? If the assumption is that the organization ID is the waste holder producer, how is IDM handled for the system submitting?</td>
-<td>The software system is authenticated using OAuth 2.0. Each software system gets a client ID and secret and follows the standard OAuth2 process to receive a bearer token. This token is then passed in the header of any API calls. For more information refer to the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
-</tr>
-<tr>
-<td><strong>On Premises Systems and auth tokens</strong></td>
-<td>Our software is predominantly on premises, do we need a separate auth token for each site?</td>
-<td>If your on-prem software has no connectivity to any centralised APIs managed by your company then yes, each deployment would need its own credentials. It is however possible to create a centralised web hosted token service which could be used to manage your credentials and use them to generate tokens as and when required. You could then either pass the tokens back to each on prem deployment and call our APIs or proxy all calls through your servers and do the authentication as part of the proxy. Read more in the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
-</tr>
-<tr>
-<td><strong>Timing for submission</strong></td>
-<td>When does a waste receiver need to submit waste movement data?</td>
-<td>The policy expectation is within two working days beginning with the day after the waste is received; so if waste was received at 9:00am on Monday morning, the waste receipt record must be posted before midnight on the Wednesday. If the waste is being received by pipeline then the two working days begins the day after the period specified on the consignment note for that piped waste movement ends. So if the consignment note covers a week's worth of piped waste movement and that week ends on a Tuesday, then the receipt record must be posted before midnight on the Thursday.</td>
-</tr>
-<tr>
-<td><strong>Production Approval Testing (PAT)</strong></td>
-<td>What is Production ApprovalTesting (PAT), and how do I get production credentials?</td>
-<td>PAT is a series of published scenarios which cover different waste categories and data requirements (e.g. hazardous waste, POPs, broker/dealer) depending on your market segment, not all will apply to you. Run the relevant scenarios, check your Pass/Fail results via the PAT results endpoint, use the <a href="../api-production-approval-tests-self-verification/">interpretation guidance</a> to understand them. PAT is entirely self-service — Defra does not review, mark or approve your results at any stage. Once you're satisfied your software meets the requirements, email us to confirm — we'll then issue your production credentials. Defra does not review or mark your results.</td>
-</tr>
-<tr>
-<td><strong>Can submissions be for any waste receiver</strong></td>
-<td>Can only certain software companies submit records on behalf of certain receiving organisations. If so, how is this administered? Or can any OAuth create a post to any receiving site?</td>
-<td>Any software vendor with valid OAuth credential could submit on behalf of any organisation if the have their ID.  As the ID is a GUID the only way a vendor should be able to obtain it is if the organisation provides it to them.  Should the organisation no longer wish for that vendor to submit data on their behalf they can remove the ID in their account.</td>
-</tr>
-<tr>
-<td><strong>Can software systems register and pay for waste receivers</strong></td>
-<td>Will software systems be able to register customers on their behalf including paying?</td>
-<td>No, waste receivers will need to register and pay on the DWT website.</td>
-</tr>
-<tr>
-<td><strong>Recording waste rejection</strong></td>
-<td>Waste rejection was in an earlier draft of the spec, but now it has gone? Do we need to record waste rejection?</td>
-<td>In the V1 of the Receipt of Waste dataset there were some data items in this spec for waste rejection, however there are a lot of complexities around the regulatory processes that would need to trigger. For example hazardous waste consignment rejections; involves a stringent process of linking the waste movement that was rejected to the new subsequent waste movement, all of which cannot be achieved with the receipt of waste dataset alone. Therefore, currently we do not see much value in bringing those waste rejection fields into this data set if it cannot trigger the correct rejection process.</td>
-</tr>
-<tr>
-<td><strong>API Service Rate Limit</strong></td>
-<td>What is the Service Rate limit for the API?</td>
-<td>200 hits per second soft limit. This means if a user bursts over 200 hits per second for short time this is acceptable. If they stay above the limit for a significant time they will start receiving Rate Limit Exceeded 429 status codes.</td>
-</tr>
-<tr>
-<td><strong>Intra-company waste transfers</strong></td>
-<td>In the scenario of intercompany waste transfers, so that is where you're moving material from one of your sites to another site, would you require a waste receipt for that?</td>
-<td>Yes, a waste movement record is required when moving between sites, even within the same company.</td>
-</tr>
-<tr>
-<td><strong>Intra-site waste transfers</strong></td>
-<td>If you have a physical site that has two permit numbers because it has two processing areas within it. You would be moving materials from one to the other, so they may move between permit numbers. Would that require a submission when they're not physically moving site? And in that scenario there would not be a carrier involved because you're physically moving it yourself within your own site, but within two areas within the same site.</td>
-<td>Yes, a waste movement record is required moving the waste within a site, between two distinct permits. Because the obligations of each permit require you to record the waste input and output. If no Carrier was used then provide Null carrierRegistration and provide the reason in reasonForNoCarrierRegistration</td>
-</tr>
-<tr>
-<td><strong>Text field size limit</strong></td>
-<td>What is the size limit for free text fields, such as “Waste Description”?</td>
-<td>Size limit is 5,000 characters maximum.</td>
-</tr>
-</tbody>
-</table>
-<p>If you have a question that isn't on this list, then you can post it in the <a href="https://github.com/DEFRA/waste-tracking-service/discussions">discussion forum</a>. <strong>Note:</strong> this requires a GitHub account.<br></p>
+<h1 id="api-testing-and-examples">API Testing and Examples</h1>
+<p>Bruno has been selected as our preferred API testing documentation tool, following <a href="https://www.gov.uk/guidance/gds-api-technical-and-data-standards#test-your-assumptions-with-users">GOV.UK API technical and data standards</a> for providing test services and living documentation.</p>
+<h2 id="what-is-bruno">What is Bruno?</h2>
+<p>Bruno is an opensource software tool that helps developers test and interact with our waste tracking APIs. Think of it as a specialised testing environment where developers can try out different API features, check that everything works correctly, and share their testing setup with their team. It's designed to work across different stages of development, from initial testing to production use.</p>
+<h2 id="our-bruno-collection">Our Bruno Collection</h2>
+<p>We provide a comprehensive Bruno collection that includes:</p>
+<ul>
+<li><strong>Digital Waste Tracking External API</strong> - Complete API testing collection</li>
+<li><strong>OAuth2 Authentication</strong> - Pre-configured client credentials flow</li>
+<li><strong>Waste Movement Creation</strong> - Test creating new waste movements</li>
+<li><strong>Movement Updates</strong> - Test updating received waste movements</li>
+<li><strong>Multiple Test Scenarios</strong> - Success, warning, and error test cases</li>
+<li><strong>Environment Configurations</strong> - External test and Production environment configuration</li>
+<li><strong>Comprehensive Documentation</strong> - Step-by-step setup and usage instructions</li>
+<li><strong>Production Approval Tests</strong> - Test submissions for each <a href="../api-production-approval-tests/">relevant PAT scenario</a> for <a href="../api-production-approval-tests-self-verification/">self-certification</a></li>
+</ul>
+<h2 id="getting-started-with-bruno">Getting Started with Bruno</h2>
+<ol>
+<li><strong>Install Bruno</strong>: Download the free open source software from <a href="https://www.usebruno.com/">their site</a> or from <a href="https://github.com/usebruno/bruno/releases">Github</a></li>
+<li><strong>Open our collection</strong>: The Bruno collection is located in the repository at <code>docs/bruno/digitalWasteTrackingExternalAPI/</code>, use the "Open" functionality in Bruno to view it.</li>
+<li><strong>Configure environment</strong>: Set up your environment variables and OAuth2 credentials</li>
+<li><strong>Make a request</strong>: Run the POST Request "Receive Movement - Basic Required Fields Only" as a starting point, it should return a successful response code and a globalMovementId.</li>
+</ol>
+<h2 id="using-the-collection">Using the Collection</h2>
+<ul>
+<li><strong>Test individual endpoints</strong>: Use the collection to test specific API calls</li>
+<li><strong>Validate responses</strong>: Compare responses against expected schemas</li>
+<li><strong>Debug issues</strong>: Use Bruno's debugging tools to troubleshoot API problems</li>
+<li><strong>Share with team</strong>: Export and share test results with your development team</li>
+<li><strong>OAuth2 Integration</strong>: Automatic token management and refresh<br><br></li>
+</ul>
+<p>The Bruno collection is available in the repository at <a href="https://github.com/DEFRA/waste-tracking-service/tree/main/docs/bruno/digitalWasteTrackingExternalAPI">docs/bruno/digitalWasteTrackingExternalAPI</a>.</p>
+<p>Bruno gets a token and reuses it until it expires, which is how your software should handle tokens. Read more in the <a href="../api-authentication-guide/">Authentication Guide</a>.</p>
 <h2 id="changelog">Changelog</h2>
-<p>You can find the changelog for this document in the <a href="https://github.com/DEFRA/waste-tracking-service/wiki/API-FAQs-Changelog">Receipt API v1.0 FAQs</a> GitHub wiki.</p>
+<p>You can find the changelog for this document in the <a href="https://github.com/DEFRA/waste-tracking-service/wiki/API-Testing-and-Examples">Receipt API v1.0 Testing and Examples</a> GitHub wiki.</p>
 <p>Page last updated on December 1st 2026.</p>
 
 
