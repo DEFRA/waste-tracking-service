@@ -2,12 +2,13 @@
 
 To use the Receipt API, you must first obtain an OAuth access token.
 
-You should receive the following credentials from the Digital Waste Tracking service team:
+After completing the [reqistration process](api-register-as-a-software-provider.md), you will receive the following credentials from the Digital Waste Tracking service team:
 
 <ul>
 <li> Client ID</li>
 <li> Client Secret</li>
 </ul>
+
 These credentials are used to request an access token from the OAuth service.
 
 ## Authentication process
@@ -189,7 +190,7 @@ def get_access_token(client_id, client_secret):
     return response.json()["access_token"]
 
 
-# Production credentials
+# Prod credentials
 client_id = "YOUR_CLIENT_ID"
 client_secret = "YOUR_CLIENT_SECRET"
 
