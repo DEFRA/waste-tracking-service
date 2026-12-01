@@ -9,6 +9,7 @@ After completing the [reqistration process](api-register-as-a-software-provider.
 <li> Client Secret</li>
 </ul>
 
+
 These credentials are used to request an access token from the OAuth service.
 
 ## Authentication process
@@ -245,4 +246,4 @@ except requests.exceptions.RequestException as e:
     print(f"Request failed: {e}")
 
 ```
-<br>Page last updated on October 21st 2026.
+<br>Page last updated on December 1st 2026.
