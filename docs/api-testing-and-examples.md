@@ -34,14 +34,12 @@ We provide a comprehensive Bruno collection that includes:
 - **Share with team**: Export and share test results with your development team
 - **OAuth2 Integration**: Automatic token management and refresh<br><br>
 
-**Note1** "Bruno Collection Available"
-    The Bruno collection is available in the repository at [docs/bruno/digitalWasteTrackingExternalAPI](https://github.com/DEFRA/waste-tracking-service/tree/main/docs/bruno/digitalWasteTrackingExternalAPI).
+The Bruno collection is available in the repository at [docs/bruno/digitalWasteTrackingExternalAPI](https://github.com/DEFRA/waste-tracking-service/tree/main/docs/bruno/digitalWasteTrackingExternalAPI).
 
-**Note2** Bruno gets a token and reuses it until it expires, which is how your software should handle tokens. Read more in the [Authentication Guide](api-authentication-guide.md).
+Bruno gets a token and reuses it until it expires, which is how your software should handle tokens. Read more in the [Authentication Guide](api-authentication-guide.md).
 
 ## Changelog
 
 You can find the changelog for this document in the [Receipt API v1.0 Testing and Examples](https://github.com/DEFRA/waste-tracking-service/wiki/API-Testing-and-Examples) GitHub wiki.
 
-
-<br/>Page last updated on January 14th 2026.
+Page last updated on December 1st 2026.
