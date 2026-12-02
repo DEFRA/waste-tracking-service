@@ -1043,12 +1043,12 @@
 <tr>
 <td><strong>Identity management (OAuth)</strong></td>
 <td>How are identities being managed? If the assumption is that the organization ID is the waste holder producer, how is IDM handled for the system submitting?</td>
-<td>The software system is authenticated using OAuth 2.0. Each software system gets a client ID and secret and follows the standard OAuth2 process to receive a bearer token. This token is then passed in the header of any API calls.</td>
+<td>The software system is authenticated using OAuth 2.0. Each software system gets a client ID and secret and follows the standard OAuth2 process to receive a bearer token. This token is then passed in the header of any API calls. For more information refer to the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
 </tr>
 <tr>
 <td><strong>On Premises Systems and auth tokens</strong></td>
 <td>Our software is predominantly on premises, do we need a separate auth token for each site?</td>
-<td>If your on-prem software has no connectivity to any centralised APIs managed by your company then yes, each deployment would need its own credentials. It is however possible to create a centralised web hosted token service which could be used to manage your credentials and use them to generate tokens as and when required. You could then either pass the tokens back to each on prem deployment and call our APIs or proxy all calls through your servers and do the authentication as part of the proxy.</td>
+<td>If your on-prem software has no connectivity to any centralised APIs managed by your company then yes, each deployment would need its own credentials. It is however possible to create a centralised web hosted token service which could be used to manage your credentials and use them to generate tokens as and when required. You could then either pass the tokens back to each on prem deployment and call our APIs or proxy all calls through your servers and do the authentication as part of the proxy. Read more in the <a href="../api-authentication-guide/">Authentication Guide</a>.</td>
 </tr>
 <tr>
 <td><strong>Timing for submission</strong></td>
@@ -1097,10 +1097,10 @@
 </tr>
 </tbody>
 </table>
-<p>If you have a question that isn't on this list, then you can post it in the <a href="https://github.com/DEFRA/waste-tracking-service/discussions">discussion forum</a>. <strong>Note:</strong> this requires a GitHub account.<br>&lt;br</p>
+<p>If you have a question that isn't on this list, then you can post it in the <a href="https://github.com/DEFRA/waste-tracking-service/discussions">discussion forum</a>. <strong>Note:</strong> this requires a GitHub account.<br></p>
 <h2 id="changelog">Changelog</h2>
 <p>You can find the changelog for this document in the <a href="https://github.com/DEFRA/waste-tracking-service/wiki/API-FAQs-Changelog">Receipt API v1.0 FAQs</a> GitHub wiki.</p>
-<p><br/>Page last updated on October 10th 2026.</p>
+<p>Page last updated on December 1st 2026.</p>
 
 
 
