@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../favicons/moj.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -119,6 +119,8 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
+      <link rel="stylesheet" href="../stylesheets/css-additions.css">
+    
       <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -156,6 +158,86 @@
     </div>
     
     
+  
+  
+
+<div id="cookie-banner" class="md-consent__form md-typeset" role="region" aria-label="Cookie banner" tabindex="-1" hidden>
+  <h4>Cookies for Digital waste tracking developer guide</h4>
+  <p>
+    We use analytics cookies so we can understand how you use the service and make improvements.
+  </p>
+  <p>
+    We use these cookies to measure:
+  </p>
+  <ul>
+    <li>how you got to this site</li>
+    <li>the pages you visit and how long you spend on each page</li>
+    <li>what you click on while you’re visiting this site</li>
+  </ul>
+  <div class="md-consent__controls">
+    
+      
+        <button type="button" id="cookie-banner__accept" class="md-button md-button--primary">Accept analytics cookies</button>
+      
+      
+    
+      
+      
+        <button type="button" id="cookie-banner__reject" class="md-button md-button--primary">Reject analytics cookies</button>
+      
+    
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    /* Show the banner when the visitor has not yet made a choice */
+    if (!__md_get('__consent')) banner.hidden = false;
+
+    /* Show the banner after pressing 'Change your cookie settings', so the
+       choice can be made again. */
+    function bindSettingsButton() {
+      var button = document.getElementById('cookie-settings-button');
+      if (button) {
+        button.addEventListener('click', function () {
+          banner.hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          banner.focus({ preventScroll: true });
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindSettingsButton);
+    } else {
+      bindSettingsButton();
+    }
+
+    /* Record the choice in Material's native consent format: nothing is
+       checked on reject ({}), optional analytics on accept ({analytics: true}).
+       Reload afterwards so trackers loaded under a previous choice are not
+       kept running for the rest of the session. */
+    function setConsent(accepted) {
+      __md_set('__consent', accepted ? { analytics: true } : {});
+      /* Remove analytics cookies (e.g. _ga from GTM) straight away, so the
+         visitor is not tracked further while the page reloads. The scrub is
+         defined in main.html. */
+      if (!accepted && window.__md_scrub_analytics_cookies)
+        window.__md_scrub_analytics_cookies();
+      banner.hidden = true;
+      location.reload();
+    }
+
+    var accept = banner.querySelector('#cookie-banner__accept');
+    if (accept) accept.addEventListener('click', function () { setConsent(true); });
+    var reject = banner.querySelector('#cookie-banner__reject');
+    if (reject) reject.addEventListener('click', function () { setConsent(false); });
+  })();
+</script>
+  
+  
       
 
   
@@ -340,6 +422,7 @@
   
 </header>
     
+
     <div class="md-container" data-md-component="container">
       
       
@@ -783,6 +866,8 @@
       
         
       
+        
+      
     
     
     
@@ -854,6 +939,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-upcoming-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming API Changes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -890,36 +1003,21 @@
 
 
 <h1 id="receipt-of-waste-api-authentication-guide">Receipt of Waste - API Authentication Guide</h1>
-<p>To start using the Receipt API, you need your Client ID and Secret which you should have received via email. You will need this to apply to the OAuth service for an access token. </p>
+<p>To use the Receipt API, you must first obtain an OAuth access token.</p>
+<p>After completing the <a href="../api-register-as-a-software-provider/">registration process</a>, you will receive the following credentials from the Digital Waste Tracking service team:</p>
+<ul>
+<li> Client ID</li>
+<li> Client Secret</li>
+</ul>
+
+<p>These credentials are used to request an access token from the OAuth service.</p>
+<h2 id="authentication-process">Authentication process</h2>
 <p>This process involves two steps: </p>
 <ol>
-<li>Submit the client id and secret to the OAuth service to be granted an access token.
-
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>  <span class="c1">#use requests library</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span> 
-<span class="k">def</span><span class="w"> </span><span class="nf">get_cognito_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">,</span> <span class="n">token_url</span><span class="p">):</span> <span class="c1"># your clientID, Client Secret and OAuth URL</span>
-    <span class="n">client_credentials</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">client_id</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">client_secret</span><span class="si">}</span><span class="s2">"</span>
-    <span class="n">encoded_credentials</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">client_credentials</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> 
-    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Basic </span><span class="si">{</span><span class="n">encoded_credentials</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/x-www-form-urlencoded"</span> <span class="p">}</span>
-    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"grant_type"</span><span class="p">:</span> <span class="s2">"client_credentials"</span><span class="p">,</span> <span class="s2">"client_id"</span><span class="p">:</span> <span class="n">client_id</span><span class="p">,</span> <span class="s2">"client_secret"</span><span class="p">:</span> <span class="n">client_secret</span><span class="p">,</span> <span class="p">}</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">token_url</span><span class="si">}</span><span class="s2">/oauth2/token"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span> 
-    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span> 
-    <span class="n">token_response</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
-    <span class="k">return</span> <span class="n">token_response</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">]</span>
-</code></pre></div>
-</li>
-<li>Submit the access/bearer token to use the API. 
-
-<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span> 
-<span class="k">def</span><span class="w"> </span><span class="nf">make_api_request</span><span class="p">(</span><span class="n">access_token</span><span class="p">,</span> <span class="n">api_url</span><span class="p">):</span> <span class="c1"># your access token and the api url here</span>
-    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">access_token</span><span class="si">}</span><span class="s2">"</span> <span class="p">}</span> 
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
-    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span> 
-    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
-</code></pre></div>
-</li>
+<li> Use your Client ID and Client Secret to request an access token.</li>
+<li> Include the access token in API requests using the Bearer authentication scheme.</li>
 </ol>
-<p>Sequence Diagram for Authentication Flow</p>
+
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -948,36 +1046,99 @@
 </body>
 </html>
 
+<h2 id="step-1-request-an-access-token">Step 1: Request an access token<br></h2>
+<p>Send a POST request to the OAuth service.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>  <span class="c1">#use requests library</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">base64</span> 
+<span class="k">def</span><span class="w"> </span><span class="nf">get_cognito_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">,</span> <span class="n">token_url</span><span class="p">):</span> <span class="c1"># your clientID, Client Secret and OAuth URL</span>
+    <span class="n">client_credentials</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">client_id</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">client_secret</span><span class="si">}</span><span class="s2">"</span>
+    <span class="n">encoded_credentials</span> <span class="o">=</span> <span class="n">base64</span><span class="o">.</span><span class="n">b64encode</span><span class="p">(</span><span class="n">client_credentials</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span><span class="o">.</span><span class="n">decode</span><span class="p">()</span> 
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Basic </span><span class="si">{</span><span class="n">encoded_credentials</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/x-www-form-urlencoded"</span> <span class="p">}</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"grant_type"</span><span class="p">:</span> <span class="s2">"client_credentials"</span><span class="p">,</span> <span class="s2">"client_id"</span><span class="p">:</span> <span class="n">client_id</span><span class="p">,</span> <span class="s2">"client_secret"</span><span class="p">:</span> <span class="n">client_secret</span><span class="p">,</span> <span class="p">}</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">token_url</span><span class="si">}</span><span class="s2">/oauth2/token"</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">payload</span><span class="p">)</span> 
+    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span> 
+    <span class="n">token_response</span> <span class="o">=</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
+    <span class="k">return</span> <span class="n">token_response</span><span class="p">[</span><span class="s2">"access_token"</span><span class="p">]</span>
+</code></pre></div>
+<h3 id="curl-example">cURL example</h3>
+<div class="highlight"><pre><span></span><code>curl --request POST \
+  --url "https://YOUR-OAUTH-URL/oauth2/token" \
+  --user "$CLIENTID:$CLIENTSECRET" \
+  --header "Content-Type: application/x-www-form-urlencoded" \
+  --data "grant_type=client_credentials"
+</code></pre></div>
+<h3 id="successful-response">Successful response</h3>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"access_token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eyJraWQiOiJ..."</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"expires_in"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"token_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Bearer"</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>The <code>expires_in</code> value indicates how long the access token remains valid, in seconds. In the example above, the access token remains valid for 3,600 seconds (60 minutes). Applications should continue using the same access token until it expires.</p>
+<h2 id="reuse-your-access-token">Reuse your access token</h2>
+<p>Request an access token once, then reuse it for every API request until it’s about to expire. Do not request a new token for each API request. A successful response includes <code>expires_in</code>, which tells you how many seconds the token is valid for. </p>
+<div class="highlight"><pre><span></span><code>Client ID + Client Secret
+            ↓
+     Access Token
+            ↓
+     API Request 1
+            ↓
+     API Request 2
+            ↓
+     API Request 3
+            ↓
+      Token Expires
+            ↓
+    Request New Token
+</code></pre></div>
+<p>Get a new token when:</p>
+<ul>
+<li> The token is close to expiring</li>
+<li> An API request returns a 401 Unauthorized response</li>
+</ul>
+
+<p>Reusing your token means fewer requests, because you’re not sending an extra request to the token service each time. It also stops your software being throttled, because the token service may limit how many token requests it accepts.</p>
+<h2 id="step-2-call-the-receipt-api">Step 2: Call the Receipt API</h2>
+<p>Include the access token in the Authorization header.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span> 
+<span class="k">def</span><span class="w"> </span><span class="nf">make_api_request</span><span class="p">(</span><span class="n">access_token</span><span class="p">,</span> <span class="n">api_url</span><span class="p">):</span> <span class="c1"># your access token and the api url here</span>
+    <span class="n">headers</span> <span class="o">=</span> <span class="p">{</span> <span class="s2">"Authorization"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Bearer </span><span class="si">{</span><span class="n">access_token</span><span class="si">}</span><span class="s2">"</span> <span class="p">}</span> 
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">api_url</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">)</span>
+    <span class="n">response</span><span class="o">.</span><span class="n">raise_for_status</span><span class="p">()</span> 
+    <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span> 
+</code></pre></div>
 <h2 id="what-is-the-oauth-login-url-for-my-api">What is the OAuth login URL for my API?</h2>
 <div class="highlight"><pre><span></span><code>Production: https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com
 
 Test: https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com 
 </code></pre></div>
 <h2 id="testing-your-credentials">Testing your credentials</h2>
-<p>You can test your credentials using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.</p>
+<p>You can verify your credentials are valid using the following cURL and Python scripts. If the scripts return an error, your credentials were entered incorrectly. If the scripts return an access token then your credentials are correct.</p>
 <p>Two cURL and Python example scripts are provided, one each for the production and test environments.</p>
 <p>In the cURL scripts replace <code>$CLIENTID</code> with your client ID and replace <code>$CLIENTSECRET</code> with your client secret.
 In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_ID" with your client ID and replace "YOUR_CLIENT_SECRET" with your client secret.</p>
 <h3 id="production-environment">Production Environment</h3>
-<div class="highlight"><pre><span></span><code>curl --request POST \
-  --url "https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token" \
-  --user "$CLIENTID:$CLIENTSECRET" \
-  --header "Content-Type: application/x-www-form-urlencoded" \
-  --data "grant_type=client_credentials"
+<p><div class="highlight"><pre><span></span><code>curl --request POST \
+--url https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token \
+--user "$CLIENTID:$CLIENTSECRET" \
+--header "Content-Type: application/x-www-form-urlencoded" \
+--data "grant_type=client_credentials"
 </code></pre></div>
+<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’</p>
 <h3 id="test-environment">Test Environment</h3>
-<div class="highlight"><pre><span></span><code>curl --request POST \
+<p><div class="highlight"><pre><span></span><code>curl --request POST \
 --url https://waste-movement-external-api-8ec5c.auth.eu-west-2.amazoncognito.com/oauth2/token \
 --user "$CLIENTID:$CLIENTSECRET" \
---header 'Content-Type: application/x-www-form-urlencoded' \
---data 'grant_type=client_credentials'
+--header "Content-Type: application/x-www-form-urlencoded" \
+--data "grant_type=client_credentials" 
 </code></pre></div>
+<b>Note:</b> For this to work in Windows Powershell, you will need to use ‘curl.exe’ instead of ‘curl’ and a backtick ` instead of the backslash \ line endings.</p>
 <h3 id="python-examples">Python Examples</h3>
 <p><strong>Production Environment</strong></p>
 <div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">get_access_token</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">):</span>
-    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com"</span><span class="p">,</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s2">"https://waste-movement-external-api-75ee2.auth.eu-west-2.amazoncognito.com/oauth2/token"</span><span class="p">,</span>
         <span class="n">auth</span><span class="o">=</span><span class="p">(</span><span class="n">client_id</span><span class="p">,</span> <span class="n">client_secret</span><span class="p">),</span>
         <span class="n">data</span><span class="o">=</span><span class="p">{</span>
             <span class="s2">"grant_type"</span><span class="p">:</span> <span class="s2">"client_credentials"</span>
@@ -989,7 +1150,7 @@ In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_
     <span class="k">return</span> <span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"access_token"</span><span class="p">]</span>
 
 
-<span class="c1"># Test credentials</span>
+<span class="c1"># Prod credentials</span>
 <span class="n">client_id</span> <span class="o">=</span> <span class="s2">"YOUR_CLIENT_ID"</span>
 <span class="n">client_secret</span> <span class="o">=</span> <span class="s2">"YOUR_CLIENT_SECRET"</span>
 
@@ -1039,7 +1200,7 @@ In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_
 <span class="k">except</span> <span class="n">requests</span><span class="o">.</span><span class="n">exceptions</span><span class="o">.</span><span class="n">RequestException</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre></div>
-<br>Page last updated on October 21st 2026.</p>
+<br>Page last updated on December 1st 2026.</p>
 
 
 
@@ -1107,6 +1268,15 @@ In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_
       >
       , except where otherwise stated <br><br><br>
       <a href="../api-accessibility-statement/" target="_blank" rel="noopener">Accessibility Statement</a>
+      
+      <br/><br/>
+      <button
+        type="button"
+        class="cookie-button"
+        id="cookie-settings-button">
+        Change your cookie settings
+      </button>
+      
     </div>
 
     <div class="md-copyright">
@@ -1140,8 +1310,66 @@ In the Python scripts under <code>Test credentials</code>, replace "YOUR_CLIENT_
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "content.code.copy", "search.suggest", "search.share", "content.action.view", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": {"Accepted": "accepted", "Deprecated": "deprecated", "Draft": "draft", "Proposed": "proposed", "Rejected": "rejected", "Superseded": "superseded"}, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  <script>
+    (function () {
+      function eraseCookie(name) {
+        var EXPIRED = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        var labels = location.hostname.split('.');
+        var domains = [null, location.hostname];
+        for (var i = 1; i < labels.length - 1; i++)
+          domains.push(labels.slice(i).join('.'));
+        ['/', ''].forEach(function (path) {
+          domains.forEach(function (domain) {
+            var attrs = '; path=' + path + '; ' + EXPIRED;
+            document.cookie = name + '=;' + attrs +
+              (domain ? '; domain=' + domain : '');
+            if (domain)
+              document.cookie = name + '=;' + attrs +
+                '; domain=.' + domain;
+          });
+        });
+      }
+
+      window.__md_scrub_analytics_cookies = function () {
+        document.cookie.split(';').forEach(function (pair) {
+          var name = pair.split('=')[0].trim();
+          /* GA4: _ga, _ga_<measurement id>. GTM/Google Ads: _gaexp, _gcl*.
+             Legacy Universal Analytics: _gid, _gat(_gtag)? */
+          if (/^(_ga|_gid|_gat|_gcl|_gaexp|_opt_)/.test(name))
+            eraseCookie(name);
+        });
+      };
+
+      function scrubIfNotConsented() {
+        var consent;
+        try { consent = __md_get('__consent'); } catch (e) {}
+        if (!(consent && consent.analytics))
+          window.__md_scrub_analytics_cookies();
+      }
+
+      scrubIfNotConsented();
+
+      /* A tracker already running when consent was withdrawn can write
+         cookies after this script; GTM also reloads the page during load,
+         which skips the banner's scrub-on-reject. Scrub again on those
+         events (the consent value is re-read each time).
+
+         visibilitychange rather than focus/pagehide: this script keeps
+         running in a page restored from the back/forward cache. */
+      window.addEventListener('DOMContentLoaded', scrubIfNotConsented);
+      window.addEventListener('load', function () {
+        setTimeout(scrubIfNotConsented, 1000);
+      });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) scrubIfNotConsented();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') scrubIfNotConsented();
+      });
+    })();
+  </script>
   
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../apiSpecifications/dist/swagger-initializer.js"></script>
       

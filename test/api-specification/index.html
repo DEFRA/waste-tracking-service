@@ -14,12 +14,14 @@
         <link rel="prev" href="../faq/">
       
       
+        <link rel="next" href="../api-upcoming-changes/">
+      
       
         
       
       
       <link rel="icon" href="../favicons/moj.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.0">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -117,6 +119,8 @@
     
       <link rel="stylesheet" href="../stylesheets/extra.css">
     
+      <link rel="stylesheet" href="../stylesheets/css-additions.css">
+    
       <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -154,6 +158,86 @@
     </div>
     
     
+  
+  
+
+<div id="cookie-banner" class="md-consent__form md-typeset" role="region" aria-label="Cookie banner" tabindex="-1" hidden>
+  <h4>Cookies for Digital waste tracking developer guide</h4>
+  <p>
+    We use analytics cookies so we can understand how you use the service and make improvements.
+  </p>
+  <p>
+    We use these cookies to measure:
+  </p>
+  <ul>
+    <li>how you got to this site</li>
+    <li>the pages you visit and how long you spend on each page</li>
+    <li>what you click on while you’re visiting this site</li>
+  </ul>
+  <div class="md-consent__controls">
+    
+      
+        <button type="button" id="cookie-banner__accept" class="md-button md-button--primary">Accept analytics cookies</button>
+      
+      
+    
+      
+      
+        <button type="button" id="cookie-banner__reject" class="md-button md-button--primary">Reject analytics cookies</button>
+      
+    
+  </div>
+</div>
+<script>
+  (function () {
+    var banner = document.getElementById('cookie-banner');
+    if (!banner) return;
+
+    /* Show the banner when the visitor has not yet made a choice */
+    if (!__md_get('__consent')) banner.hidden = false;
+
+    /* Show the banner after pressing 'Change your cookie settings', so the
+       choice can be made again. */
+    function bindSettingsButton() {
+      var button = document.getElementById('cookie-settings-button');
+      if (button) {
+        button.addEventListener('click', function () {
+          banner.hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          banner.focus({ preventScroll: true });
+        });
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindSettingsButton);
+    } else {
+      bindSettingsButton();
+    }
+
+    /* Record the choice in Material's native consent format: nothing is
+       checked on reject ({}), optional analytics on accept ({analytics: true}).
+       Reload afterwards so trackers loaded under a previous choice are not
+       kept running for the rest of the session. */
+    function setConsent(accepted) {
+      __md_set('__consent', accepted ? { analytics: true } : {});
+      /* Remove analytics cookies (e.g. _ga from GTM) straight away, so the
+         visitor is not tracked further while the page reloads. The scrub is
+         defined in main.html. */
+      if (!accepted && window.__md_scrub_analytics_cookies)
+        window.__md_scrub_analytics_cookies();
+      banner.hidden = true;
+      location.reload();
+    }
+
+    var accept = banner.querySelector('#cookie-banner__accept');
+    if (accept) accept.addEventListener('click', function () { setConsent(true); });
+    var reject = banner.querySelector('#cookie-banner__reject');
+    if (reject) reject.addEventListener('click', function () { setConsent(false); });
+  })();
+</script>
+  
+  
       
 
   
@@ -338,6 +422,7 @@
   
 </header>
     
+
     <div class="md-container" data-md-component="container">
       
       
@@ -768,6 +853,8 @@
       
         
       
+        
+      
     
     
     
@@ -852,6 +939,34 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api-upcoming-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upcoming API Changes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -902,19 +1017,12 @@
 <li><a href="../apiSpecifications/">receipt of waste API specification</a></li>
 </ul>
 <p><a href="../defra-spec.png"><img alt="image" src="../defra-spec.png" /></a></p>
-<h2 id="recent-and-upcoming-changes">Recent and Upcoming Changes</h2>
-<h3 id="reporting-hazardous-and-pops-concentrations-as-a-threshold">Reporting hazardous and POPs concentrations as a threshold</h3>
-<p>We are soon adding a new <code>concentrationOperator</code> field alongside <code>concentration</code> on the hazardous and POPs components in <code>wasteItems</code>. This change will allow a concentration to be reported as a threshold as well as an exact measured value.</p>
-<p>Where only a limit is known, put the numeric threshold in <code>concentration</code> and the symbol in <code>concentrationOperator</code>. The <code>&gt;</code> symbol is accepted for hazardous components and either <code>&lt;</code> or <code>&gt;</code> for POPs. Concentrations are still recorded in mg/kg, and the value for <code>concentration</code> must be a number greater than zero with no symbol or unit included. Omit <code>concentrationOperator</code> when you are reporting an exact value and do not send it when <code>concentration</code> is null. A null <code>concentration</code> continues to return a 201 response with a warning that a <code>concentration</code> value is recommended when <code>sourceOfComponents</code> is <code>PROVIDED_WITH_WASTE</code>, <code>GUIDANCE</code> or <code>OWN_TESTING</code>.</p>
-<p>This is an enhancement rather than a breaking change, meaning submission via existing integrations can continue without change. This has been introduced in response to user feedback supported by the agency regulators. If your users receive hazardous or POPs waste, we strongly recommend implementing it at your earliest opportunity.</p>
-<p><strong>Known issue:</strong> Sending both <code>concentration</code> and <code>concentrationOperator</code> as null returns a 400 response stating that the concentration must be specified. Omitting <code>concentrationOperator</code> rather than sending it as null, causes the movement to be created with a warning that a value for <code>concentration</code> is recommended. A fix is coming in a later release.</p>
-<p>Full field descriptions and validation rules are in the <a href="../apiSpecifications/">Receipt of waste API specification</a>.</p>
 <h2 id="api-change-log">API Change Log</h2>
 <p>The following page lists all of the changes to the API specification since it was first published:</p>
 <ul>
 <li><a href="https://github.com/DEFRA/waste-tracking-service/wiki/Receipt-of-Waste-API-Changelog">receipt of waste API change log</a></li>
 </ul>
-<p><br/>Page last updated on October 21st 2026.</p>
+<p><br/>Page last updated on November 9th 2026.</p>
 
 
 
@@ -982,6 +1090,15 @@
       >
       , except where otherwise stated <br><br><br>
       <a href="../api-accessibility-statement/" target="_blank" rel="noopener">Accessibility Statement</a>
+      
+      <br/><br/>
+      <button
+        type="button"
+        class="cookie-button"
+        id="cookie-settings-button">
+        Change your cookie settings
+      </button>
+      
     </div>
 
     <div class="md-copyright">
@@ -1015,8 +1132,66 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["announce.dismiss", "navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "content.code.copy", "search.suggest", "search.share", "content.action.view", "toc.integrate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": {"Accepted": "accepted", "Deprecated": "deprecated", "Draft": "draft", "Proposed": "proposed", "Rejected": "rejected", "Superseded": "superseded"}, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  <script>
+    (function () {
+      function eraseCookie(name) {
+        var EXPIRED = 'expires=Thu, 01 Jan 1970 00:00:00 GMT';
+        var labels = location.hostname.split('.');
+        var domains = [null, location.hostname];
+        for (var i = 1; i < labels.length - 1; i++)
+          domains.push(labels.slice(i).join('.'));
+        ['/', ''].forEach(function (path) {
+          domains.forEach(function (domain) {
+            var attrs = '; path=' + path + '; ' + EXPIRED;
+            document.cookie = name + '=;' + attrs +
+              (domain ? '; domain=' + domain : '');
+            if (domain)
+              document.cookie = name + '=;' + attrs +
+                '; domain=.' + domain;
+          });
+        });
+      }
+
+      window.__md_scrub_analytics_cookies = function () {
+        document.cookie.split(';').forEach(function (pair) {
+          var name = pair.split('=')[0].trim();
+          /* GA4: _ga, _ga_<measurement id>. GTM/Google Ads: _gaexp, _gcl*.
+             Legacy Universal Analytics: _gid, _gat(_gtag)? */
+          if (/^(_ga|_gid|_gat|_gcl|_gaexp|_opt_)/.test(name))
+            eraseCookie(name);
+        });
+      };
+
+      function scrubIfNotConsented() {
+        var consent;
+        try { consent = __md_get('__consent'); } catch (e) {}
+        if (!(consent && consent.analytics))
+          window.__md_scrub_analytics_cookies();
+      }
+
+      scrubIfNotConsented();
+
+      /* A tracker already running when consent was withdrawn can write
+         cookies after this script; GTM also reloads the page during load,
+         which skips the banner's scrub-on-reject. Scrub again on those
+         events (the consent value is re-read each time).
+
+         visibilitychange rather than focus/pagehide: this script keeps
+         running in a page restored from the back/forward cache. */
+      window.addEventListener('DOMContentLoaded', scrubIfNotConsented);
+      window.addEventListener('load', function () {
+        setTimeout(scrubIfNotConsented, 1000);
+      });
+      window.addEventListener('pageshow', function (event) {
+        if (event.persisted) scrubIfNotConsented();
+      });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') scrubIfNotConsented();
+      });
+    })();
+  </script>
   
-      <script src="../assets/javascripts/bundle.c21346df.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../apiSpecifications/dist/swagger-initializer.js"></script>
       
