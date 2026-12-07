@@ -48,7 +48,7 @@ If you send both `concentration` and `concentrationOperator` as null, you'll get
 
 **Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
 
-**Status:** Completed
+**Status:** Planned
 
 **Test environment date:** 19 November 2026 (estimated)
 
@@ -100,7 +100,7 @@ The following SEPA broker or dealer and carrier authorisation number formats are
 
 **Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
 
-**Status:** Planned
+**Status:** Completed
 
 **Test environment date:** 19th November 2026 (estimated)
 
@@ -165,4 +165,4 @@ If you send both `concentration` and `concentrationOperator` as null, you'll get
 
 Past changes currently in production appear in the [Receipt of Waste API changelog](https://github.com/DEFRA/waste-tracking-service/wiki/Receipt-of-Waste-API-Changelog).<br>
 
-Page last updated on December 3rd 2026.
+Page last updated on December 7th 2026.
