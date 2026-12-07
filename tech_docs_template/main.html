@@ -259,9 +259,13 @@
 
 {# Cookie banner: shown at the top of the page when the visitor has not
    yet accepted or rejected cookies, or after pressing 'Change your
-   cookie settings' in the footer. Includes itself above the header. #}
+   cookie settings' in the footer. Includes itself above the header.
+   Only builds with analytics (GTM_CONTAINER set) get it, as the others
+   set no analytics cookies to ask about #}
 {% block header %}
+  {% if config.extra.gtm_container %}
   {% include "partials/cookie-banner.html" %}
+  {% endif %}
   {{ super() }}
 {% endblock %}
 {% block footer %}
@@ -292,6 +296,7 @@
       >
       , except where otherwise stated <br><br><br>
       <a href="{{ 'api-accessibility-statement/' | url }}" target="_blank" rel="noopener">Accessibility Statement</a>
+      {% if config.extra.gtm_container %}
       <br/><br/>
       <button
         type="button"
@@ -299,6 +304,7 @@
         id="cookie-settings-button">
         Change your cookie settings
       </button>
+      {% endif %}
     </div>
 
     <div class="md-copyright">
