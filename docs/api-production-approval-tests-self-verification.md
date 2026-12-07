@@ -10,6 +10,59 @@ Use this page to:
 - understand what constitutes a `Pass` or `Fail`
 - determine whether a scenario is outside the scope of your software
 
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mermaid Diagram Example</title>
+    <!-- Load Mermaid from CDN -->
+    <script type="module">
+        import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+        // Initialize Mermaid
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</head>
+<body>
+    <h2>Self Certification Journey</h2>
+    <div class="mermaid">
+
+ flowchart TD
+
+    A[Register as a Software Provider]
+    B[Receive External Test Credentials]
+    C[Develop and Test Integration]
+    D[Run Applicable PAT Scenarios]
+    E{Applicable Scenarios Passed?}
+    F[Resolve Capability Gaps]
+    G[Self-Certify Completion]
+    H[Request Production Credentials]
+    I[Receive Production Credentials]
+    J[Go Live]
+
+    A --> B
+    B --> C
+    C --> D
+    D --> E
+
+    E -->|No| F
+    F --> D
+
+    E -->|Yes| G
+
+    G --> H
+    H --> I
+    I --> J
+
+    classDef test fill:#E3F2FD,stroke:#1976D2,color:#000;
+    classDef prod fill:#E8F5E9,stroke:#2E7D32,color:#000;
+
+    class A,B,C,D,E,F,G test;
+    class H,I,J prod;
+</div>
+</body>
+</html>
+
 ## Confirm your Production Approval Tests
 
 Defra does not review, mark or approve your test results. This is a self-service process and production credentials are issued based on your confirmation rather than Defra’s assessment.
