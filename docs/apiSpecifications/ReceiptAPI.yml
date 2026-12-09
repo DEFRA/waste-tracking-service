@@ -1146,7 +1146,6 @@ components:
             \ WML/W/9999999, WML/E/9999999, WML/N/9999999, WML/L/9999999/99, WML/W/9999999/99, \n    WML/N/9999999/99, WML/E/9999999/99,\
             \ EAS/P/9999999</li>\n  </ul>\n  <p><font color=\"blue\"><b>Wales (NRW):</b></font></p>\n  <ul>\n    <li>XX9999XX,\
             \ EPR/XX9999XX</li>\n  </ul>\n  <p><font color=\"blue\"><b>Northern Ireland (NRI):</b></font></p>\n 
-            \ The following are representative examples that would pass validation: \n
             <ul>\n<li> P Permit: </li>\nP1234/56A,\n P9999/99X,\n P0001/01B,\n P5678/12Z\n </ul>\n
             
             <ul>\n<li> P Permit with version:</li>\n
