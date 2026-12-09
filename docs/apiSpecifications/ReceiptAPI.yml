@@ -1136,8 +1136,6 @@ components:
           example: 020 4756 XXXX
         authorisationNumber:
           type: string
-        authorisationNumber:
-          type: string
           description: "This is the site's authorisation (permit) number that allows it to accept waste for intended recovery\
             \ and disposal operation. Only one authorisation number is required per site.\n  <p>Home Nations Codes:</p>(<i>where\
             \ 9 is a digit 0-9, X is a letter A-Z)</i>\n  <p><font color=\"blue\"><b>England:</b></font></p>\n  <ul>\n   \
