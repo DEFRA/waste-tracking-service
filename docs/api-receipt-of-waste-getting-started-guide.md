@@ -20,31 +20,64 @@ Work through these short sections on practical preparation and use of the API:
 - [Validating a Collection of Requests and Responses](#validating-a-collection-of-requests-and-responses)
 - [Getting help from the API support team](#getting-help-by-email)
 
-### Prerequisite Steps (Developers)
+### Prerequisite steps (Developers)
 
-To develop using the Receipt of Waste API, you must:
+Before developing against the Receipt of Waste API, you should:
 
-- Be familiar with HTTP, RESTful services and JSON and OAuth.
-- Have received your client id and secret. These will be sent to the developer after signing up for the service.
-- Be familiar with the API's [terms of service](api-terms-of-service.md).
+- Be familiar with HTTP, REST APIs, JSON and OAuth 2.0.
+- Be familiar with the API's [Terms of Service](api-terms-of-service.md).
+- Have received your External Test environment Client ID and Client Secret.
 
-These are the necessary steps:
+To begin developing and testing your integration:
 
-1. Developers need to [sign-up for the service](api-register-as-a-software-provider.md) using the on-boarding form. They will then be issued a client id and secret.
+1. Register as a software provider using the [Software Provider Registration process](api-register-as-a-software-provider.md).
 
-2. Gain access to the test environment. The URL is shown below:
-   ```code
-   https://waste-tracking.integration.api.defra.gov.uk/
-   ```
-3. Using the credentials for the test environment (the client ID and Client Secret) request an OAuth bearer token. See [Authentication](#authentication).
+2. Once registered, Defra will issue credentials for the External Test environment, including:
+```json
+- Client ID
+- Client Secret
+```
 
-4. To begin testing, you also need a Dummy API Code. See [API Codes for Testing and Production](api-codes-for-testing-and-production.md#dummy-test-codes).
+3. Access the External Test environment:
+```json
+https://waste-tracking.integration.api.defra.gov.uk/
+```
 
-5. Begin sending requests and develop your integration with the API. Follow these links for guidance and information on [Production Approval Tests (PAT](api-production-approval-tests.md) and [self certification](api-production-approval-tests-self-verification.md).  Useful `Bruno` test scripts can [be found here](api-testing-and-examples.md). 
+4. Use your Client ID and Client Secret to request an OAuth access token. See [Authentication](#authentication).
 
-6. Following your acknowledgement of self certification of the test submissions, you will receive a client ID and secret for the production environment. 
+5. Obtain the appropriate test data and test API codes. To begin testing, you also need a Dummy API Code. See [API Codes for Testing and Production](api-codes-for-testing-and-production.md#dummy-test-codes).
 
-You can now begin sending waste movements to the Waste Tracking Service.
+6. Develop and test your integration against the Receipt of Waste API. Useful `Bruno` test scripts can [be found here](api-testing-and-examples.md).
+
+7. Complete the applicable [Production Approval Tests (PAT)](api-production-approval-tests.md) and review the
+   [PAT Self-Service Interpretation Guide](api-production-approval-tests.md).
+
+    PAT is a self-certification process. You are responsible for assessing your own test results and determining whether your software supports the applicable requirements for your market segment. Not every scenario applies to every software product. Review the PAT guidance carefully to determine:
+
+    - which scenarios apply to your customers
+    - whether any failed scenario represents a genuine capability gap
+    - whether a scenario is outside the scope of your software
+
+8. Use the PAT endpoint to obtain a **Pass** or **Fail** result for each applicable scenario.
+
+9. Review the results and resolve any capability gaps identified during testing.
+
+10. When you are satisfied that your testing is complete, self-certify by emailing:
+
+    ```text
+    WasteTracking_Developers@defra.gov.uk
+    ```
+
+    Include:
+
+    - Your organisation name
+    - Your Client ID (do not include your Client Secret)
+    - Confirmation that you have completed the scenarios
+    - Any supporting information requested by the Digital Waste Tracking team
+
+11. Following successful onboarding and completion of the self-certification process, production credentials will be issued for the Production environment.
+
+You can then begin sending Receipt of Waste records to the Digital Waste Tracking service.
 
 ### Prerequisite Steps (Receivers)
 
@@ -111,7 +144,7 @@ curl --request POST \
   "reasonForNoConsignmentCode": "NO_DOC_WITH_WASTE"
 ```
 
-The Request Body is the essential part of an API <b>POST</b> or <b>PUT</b> request, it contains important data fields that a waste receiver needs to report about a waste movement. 
+The Request Body is the essential part of an API <b>POST</b> or <b>PUT</b> request, it contains important data fields that a waste receiver needs to report about a waste movement.
 
 An example of a complete cURL Receive Waste API Request Body used by the POST and PUT methods is as follows:
 
@@ -245,6 +278,8 @@ A detailed description of the error responses for this API can be found in the [
  
 This means that if a user bursts over 200 hits per second for a short time - this is acceptable. If they stay above the limit for a significant time they will start receiving 
 **Rate Limit Exceeded** 429 status codes. User's software should handle the response using best development practices like exponential back-offs and retries.
+
+The token service has its own, separate limits. Read more in the [Authentication Guide](api-authentication-guide.md)
 
 ## Related API Documentation
 [Receipt of Waste - API v1.0 Reference Guide](../apiSpecifications/)
