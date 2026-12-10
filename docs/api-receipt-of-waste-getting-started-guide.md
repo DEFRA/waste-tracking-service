@@ -40,7 +40,7 @@ To begin developing and testing your integration:
 
 3. Access the External Test environment:
 ```json
-   https://waste-tracking.integration.api.defra.gov.uk/
+https://waste-tracking.integration.api.defra.gov.uk/
 ```
 
 4. Use your Client ID and Client Secret to request an OAuth access token. See [Authentication](#authentication).
