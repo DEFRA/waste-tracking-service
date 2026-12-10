@@ -10,12 +10,10 @@ Use this page to:
 - understand what constitutes a `Pass` or `Fail`
 - determine whether a scenario is outside the scope of your software
 
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mermaid Diagram Example</title>
     <!-- Load Mermaid from CDN -->
     <script type="module">
         import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
