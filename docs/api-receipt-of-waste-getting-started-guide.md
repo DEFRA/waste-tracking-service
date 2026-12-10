@@ -33,15 +33,15 @@ To begin developing and testing your integration:
 1. Register as a software provider using the [Software Provider Registration process](api-register-as-a-software-provider.md).
 
 2. Once registered, Defra will issue credentials for the External Test environment, including:
-
-   - Client ID
-   - Client Secret
+```json
+- Client ID
+- Client Secret
+```
 
 3. Access the External Test environment:
-
-   ```code
+```json
    https://waste-tracking.integration.api.defra.gov.uk/
-   ```
+```
 
 4. Use your Client ID and Client Secret to request an OAuth access token. See [Authentication](#authentication).
 
@@ -50,15 +50,13 @@ To begin developing and testing your integration:
 6. Develop and test your integration against the Receipt of Waste API. Useful `Bruno` test scripts can [be found here](api-testing-and-examples.md).
 
 7. Complete the applicable [Production Approval Tests (PAT)](api-production-approval-tests.md) and review the
-   [PAT Self-Service Interpretation Guide](api-production-approval-tests.md). 
+   [PAT Self-Service Interpretation Guide](api-production-approval-tests.md).
 
-   PAT is a self-certification process. You are responsible for assessing your own test results and determining whether your software supports the applicable requirements for your market segment.
+    PAT is a self-certification process. You are responsible for assessing your own test results and determining whether your software supports the applicable requirements for your market segment. Not every scenario applies to every software product. Review the PAT guidance carefully to determine:
 
-   Not every scenario applies to every software product. Review the PAT guidance carefully to determine:
-
-   - Which scenarios apply to your customers
-   - Whether any failed scenario represents a genuine capability gap
-   - Whether a scenario is outside the scope of your software
+    - which scenarios apply to your customers
+    - whether any failed scenario represents a genuine capability gap
+    - whether a scenario is outside the scope of your software
 
 8. Use the PAT endpoint to obtain a **Pass** or **Fail** result for each applicable scenario.
 
