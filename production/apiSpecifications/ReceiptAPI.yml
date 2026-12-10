@@ -1145,28 +1145,51 @@ components:
             \   <li>PPC/A/9999999, WML/L/9999999, PPC/A/SEPA9999-9999, PPC/W/9999999, PPC/N/9999999, PPC/E/9999999, WML/L/SEPA9999-9999,\
             \ WML/W/9999999, WML/E/9999999, WML/N/9999999, WML/L/9999999/99, WML/W/9999999/99, \n    WML/N/9999999/99, WML/E/9999999/99,\
             \ EAS/P/9999999</li>\n  </ul>\n  <p><font color=\"blue\"><b>Wales (NRW):</b></font></p>\n  <ul>\n    <li>XX9999XX,\
-            \ EPR/XX9999XX</li>\n  </ul>\n  <p><font color=\"blue\"><b>Northern Ireland (NRI):</b></font></p>\n  <ul>\n  \
-            \  <li>P9999/99X, P9999/99X/V#, WPPC 99/99, WPPC 99/99/V#<p></p>\n    <font color=\"red\">WML 99/# PAC/9999/WCL999\n\
-            \    WML 99/# LN/99/#</font>\n    </li><p></p>\n    Please note the following explanation:<p></p>\n    WML 99/#\
-            \ (where # could mean any positive integer)\n      <p>LN/99/# (where # could mean any positive integer and can\
-            \ also have 01,02,---09, 10-99,100-999, etc))</p>\n      WML 99/# (Could have  /T appended) which means a transfer\n\
-            \      <p>LN/99/# (Could have any of the following (/M-modification, /V#-variation, /T-transfer, /C-closure) appended\
-            \ in any combination.</p>\n     In V#, # means any positive integer.</li>\n     <p></p>\n     Rationale:\n   \
-            \ <p></p>\n     Licences have file reference beginning WML and a licence number beginning LN.  Additional characters\
-            \ may be appended (/M-modification, /V#-variation, /T-transfer, /C-closure) eg WML 07/61 LN/13/02/M/V2, WML 19/36/T\
-            \ LN/10/35/T/M.  Format of licence number when granted following appeal to PAC can vary, eg WML 04/38 PAC/2014/WCL001\n\
-            \     <p>Further explanation below:</p>\n    <li>P9999/99X - Permit with division (e.g., P1234/56A)</li>\n   \
-            \ <li>P9999/99X/V# - Permit with version number (e.g., P1234/56A/V1)</li>\n    <li>WPPC 99/99 - Waste Prevention\
-            \ and Control (e.g., WPPC 12/34)</li>\n    <li>WPPC 99/99/V# - WPPC with version number (e.g., WPPC 12/34/V2)</li>\n\
-            \    <li>WML 99/# - File reference (e.g., C)</li>\n    <li>WML 99/#/T - File reference with transfer (e.g., WML\
-            \ 19/36/T)</li>\n    <li>LN/99/# - Licence number (e.g., LN/13/02)</li>\n    <li>LN/99/# with suffixes - Licence\
-            \ with M, V#, T, C, or N in any combination (e.g., LN/13/02/M/V2)</li>\n    <li>PAC/9999/WCL999 - Planning Appeals\
-            \ Commission format (e.g., PAC/2014/WCL001)</li>\n    <li>WML 99/# LN/99/# - Combined file reference and licence\
-            \ (e.g., WML 07/61 LN/13/02/M/V2)</li>\n    <li>WML 99/# PAC/9999/WCL999 - Combined file reference and PAC (e.g.,\
-            \ WML 04/38 PAC/2014/WCL001)</li>\n  </ul>\n  <p><font color=\"green\"><b>Business Rules:</b></font></p>\n  <ul>\n\
-            \    <li>Only one authorisation number is required per site</li>\n    <li>Must match a valid UK format pattern\
-            \ (case-insensitive)</li>\n    <li>All UK nation formats are accepted (no nation-specific validation)</li>\n \
-            \   <li>Invalid formats will be rejected with error: \"Site authorisation number must be in a valid UK format\"\
+            \ EPR/XX9999XX</li>\n  </ul>\n  <p><font color=\"blue\"><b>Northern Ireland (NRI):</b></font></p>\n 
+            <ul>\n<li> P Permit: </li>\nP1234/56A,\n P9999/99X,\n P0001/01B,\n P5678/12Z\n </ul>\n
+            
+            <ul>\n<li> P Permit with version:</li>\n
+            P1234/56A/V1,
+            P9999/99X/V2,
+            P0001/01B/V10,
+            P5678/12Z/V999,
+            </ul>\n
+
+            <ul>\n<li> WPPC permit: </li>\n
+            WPPC 01/01, 
+            WPPC 12/34,  
+            WPPC 99/99, 
+            WPPC 00/01
+            </ul>\n
+
+            <ul>\n<li> WPPC permit with version: </li>\n
+            WPPC 01/01/V1, 
+            WPPC 12/34/V2, 
+            WPPC 99/99/V10, 
+            WPPC 05/20/V100
+            </ul>\n
+
+            <ul>\n<li> Combined WML + LN: </li>\n
+            WML 12/345 LN/67/890, 
+            WML 01/1 LN/01/1, 
+            WML 99/99999 LN/99/99999, 
+            <ul><li> Multiple suffixes:</li>
+              WML 12/345 LN/67/890/M/V1, 
+              WML 12/345 LN/67/890/T/V2, 
+              WML 12/345 LN/67/890/C/V20, 
+              WML 12/345 LN/67/890/M/T/C/N/V1
+            </ul></ul>
+              
+            <ul>\n<li>Combined WML + PAC</li>\n
+            WML 12/345 PAC/2024/WCL123, 
+            WML 01/1 PAC/1999/WCL001, 
+            WML 99/9999 PAC/2026/WCL999, 
+            WML 50/12345 PAC/2015/WCL250
+            </ul>\n        
+            <p><font color=\"green\"><b>Business Rules:</b></font></p>\n  <ul>\n\
+            <li>Only one authorisation number is required per site</li>\n  <li>Must match a valid UK format pattern\
+            \ (case-insensitive)</li>\n  <li>All UK nation formats are accepted (no nation-specific validation)</li>\n \
+            \  <li>Invalid formats will be rejected with error: \"Site authorisation number must be in a valid UK format\"\
             </li>\n  </ul>\n"
           example: EPR/DD2522BF
         regulatoryPositionStatements:
