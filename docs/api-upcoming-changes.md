@@ -2,6 +2,42 @@
 
 This page summarises upcoming changes to the Receipt of Waste API.
 
+## New hazardousWasteConsignmentCode 
+
+**Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
+
+**Status:** Planned
+
+**Test environment date:** 16th December 2026 (estimated)
+
+**Production environment date:**  16th December 2026 (estimated)
+
+**Affects:** Receivers submitting movements containing hazardous waste items in Scotland.
+
+Following issues raised by users of the service and confirmation from SEPA, the `HazardousWasteConsignmentCode` field now accepts SA, SB or SC followed by a 6, 7 or 8 digit number (e.g. SA123456, SB1234567, SC12345678).
+
+## New NIEA Northern Ireland - Receiver authorisationNumber (permits) formats to be allowed
+
+**Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
+
+**Status:** Planned
+
+**Test environment date:** 16th December 2026 (estimated)
+
+**Production environment date:**  16th December 2026 (estimated)
+
+**Affects:** Receivers submitting waste movements in Northern Ireland.
+
+```code
+WML 99/999 LN/99/999/A
+WML 99/999 LN/99/999/CM
+
+Valid Examples:
+
+WML 92/173 LN/34/556/A, WML 32/323 LN/33/587/A, WML 34/133 LN/34/547/A, WML 17/723 LN/38/587/A, WML 18/823 LN/36/537/A
+WML 92/153 LN/34/556/CM, WML 32/323 LN/33/585/CM, WML 34/233 LN/34/547/CM, WML 17/722 LN/38/587/CM, WML 18/523 LN/36/535/CM
+```
+
 ## New value for reasonForNoRegistrationNumber in API Specification
 
 **Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
@@ -41,24 +77,6 @@ concentrationOperator:
 ### Known issue
 
 If you send both `concentration` and `concentrationOperator` as null, you'll get a 400 response saying the concentration must be specified. Leave out `concentrationOperator` instead. The movement will be created with a 200, but with a warning that a concentration value is recommended.
-
-<!--
-
-## New HazardousWasteConsignmentCode 
-
-**Type:** <strong class="govuk-tag govuk-tag--green">Non-breaking</strong>
-
-**Status:** Planned
-
-**Test environment date:** 19 November 2026 (estimated)
-
-**Production environment date:**  19 November 2026 (estimated)
-
-**Affects:** Receivers submitting movements containing hazardous waste items in Scotland.
-
-Following issues raised by users of the service and confirmation from SEPA, the `HazardousWasteConsignmentCode` field now accepts SA, SB or SC followed by a 6, 7 or 8 digit number (e.g. SA123456, SB1234567, SC12345678).
-
--->
 
 ## New SEPA authorisation numbers
 
