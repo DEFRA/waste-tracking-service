@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../favicons/moj.ico">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -123,7 +123,7 @@
     
       <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist/swagger-ui.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -943,6 +943,11 @@
 <td><strong>Registration for Digital Waste Tracking</strong></td>
 <td>Which entity is responsible for registering with the Digital Waste Tracking System and obtaining an API code?</td>
 <td>The responsibility for registration and fee payment rests with the "Operator." The Operator is the person or entity (such as a sole trader, company, partnership, or LLP) authorised under a permit to have control over a waste operation. Under the regulations, it will be this specific permit-holding entity that is responsible for submitting the required information into the system and paying the associated fee.<br><br>Key Points for Registration and API Integration:<br><ul><li>Determining the Responsible Party: The entity with legal control over the permitted operation must be registered. In large corporate groups, each individual company that controls a permitted operation must register and pay the fee individually, i.e registration cannot be centralised at a "Group" level if the permits are held by subsidiaries.</li><li>Third-Party Contractors: If an operator contracts a third party to manage the permitted facility, they may agree on who will handle data entry. However, the Operator authorised under the permit remains legally responsible for ensuring the data is submitted and the fee is paid.</li><li>Developer Credentials: While each individual operator must maintain their own registration and pay their own fees, a software developer only requires a single ClientID and Client Secret to send data for all the different operators they support.</li><li>API Code Sharing: The API code obtained by the Operator after registration must be shared with their software developer. The developer uses this code to indicate to the Digital Waste Tracking (DWT) system which specific operator the waste is being reported for.</li><li><strong>Exemptions:</strong> Registration and fees are not required for the following:<ul><li>A "digitally excluded person" (as defined by the Environmental Protection Act 1990).</li><li>A waste disposal authority receiving household waste from a domestic property.</li></td>
+</tr>
+<tr>
+<td><strong>Waste exemption numbers</strong></td>
+<td>Why does the API not accept waste exemption numbers?</td>
+<td>Activities carried out under a registered waste exemption are not in scope, so the API will not accept a waste exemption number. Records relating to waste received under a permitted waste exemption do not need to be submitted to the Receipt of Waste service at the current time.</td>
 </tr>
 <tr>
 <td><strong>Impact on RoPA (GDPR)</strong></td>
