@@ -1192,13 +1192,15 @@ components:
               WML 34/233 LN/34/547/CM, 
               WML 17/722 LN/38/587/CM, 
               WML 18/523 LN/36/535/CM
-            </ul>
-            <ul>\n<li>Combined WML + PAC</li>\n
+            </ul></ul>\n
+           
+           <ul>\n<li>Combined WML + PAC: </li>\n
             WML 12/345 PAC/2024/WCL123, 
             WML 01/1 PAC/1999/WCL001, 
             WML 99/9999 PAC/2026/WCL999, 
             WML 50/12345 PAC/2015/WCL250
-            </ul>\n        
+            </ul>\n
+
             <p><font color=\"green\"><b>Business Rules:</b></font></p>\n  <ul>\n\
             <li>Only one authorisation number is required per site</li>\n  <li>Must match a valid UK format pattern\
             \ (case-insensitive)</li>\n  <li>All UK nation formats are accepted (no nation-specific validation)</li>\n \
